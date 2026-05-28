@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://bt2avhimjdivw"]
 
 [ext_resource type="PackedScene" uid="uid://delhqyucm7q63" path="res://scenes/entities/player.tscn" id="1_377w7"]
+[ext_resource type="Script" uid="uid://tj3jna1ivkbh" path="res://scenes/levels/level.gd" id="1_bovvr"]
+[ext_resource type="Texture2D" uid="uid://cxnw3gw7o26we" path="res://icon.svg" id="2_b2cq8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3wo1"]
 size = Vector2(575, 332)
 
 [node name="Level" type="Node2D" unique_id=1198045054]
+script = ExtResource("1_bovvr")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1281816641]
 
@@ -14,7 +17,16 @@ position = Vector2(379, 327)
 shape = SubResource("RectangleShape2D_q3wo1")
 debug_color = Color(0.09228637, 0.6013125, 0.67152536, 0.41960785)
 
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1765129550]
+position = Vector2(380.5, 331.5)
+scale = Vector2(4.5078125, 2.6796875)
+texture = ExtResource("2_b2cq8")
+
 [node name="Entities" type="Node2D" parent="." unique_id=1285267732]
 
 [node name="Player" parent="Entities" unique_id=386595562 instance=ExtResource("1_377w7")]
 position = Vector2(196, 136)
+
+[node name="Bullets" type="Node2D" parent="." unique_id=253374171]
+
+[connection signal="shoot" from="Entities/Player" to="." method="_on_player_shoot"]

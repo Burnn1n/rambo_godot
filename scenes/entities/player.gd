@@ -2,24 +2,76 @@ extends CharacterBody2D
 
 var direction_x: float
 const SPEED = 300.0
-@export var JUMP_VELOCITY = -400.0
-@export var GRAVITY = 10
+@export var JUMP_VELOCITY = 300
+@export var GRAVITY = 1000
+signal shoot(pos: Vector2, dir: Vector2)
+var torso_animation_map = {
+	0:  0, #"right",
+	45: 1, #"down_right",
+	90: 2, #"down",
+	135: 3, #"down_left",
+	180: 4, #"left",
+	225: 5, #"up_left",
+	270: 6, #"up",
+	315: 7, #"up_right"
+}
 
 func get_input():
 	direction_x = Input.get_axis("left", "right")
 	if Input.is_action_just_pressed("jump"):
-		velocity.y = JUMP_VELOCITY
+		action_jump()
+	if Input.is_action_just_pressed("shoot") and $ReloadTimer.time_left == 0:
+		print("shoot")
+		shoot.emit(position, get_local_mouse_position().normalized())
+		$ReloadTimer.start()
 		
-func apply_gravity():
-	velocity.y += GRAVITY
+func apply_gravity(delta: float):
+	velocity.y += GRAVITY * delta
 
 func _physics_process(delta: float) -> void:
 	#velocity = direction * speed
 	get_input()
 	velocity.x = direction_x * SPEED
-	apply_gravity()
+	apply_gravity(delta)
 	move_and_slide()
+	animation()
+	
+func action_jump():
+	if is_on_floor():
+		velocity.y = -JUMP_VELOCITY
+	
+	
 
+func animation():
+	var current_state = 'idle'
+
+	#run animation
+	if direction_x < 0:
+		$Legs.flip_h = true
+		$Torso.flip_h = true
+		current_state = "run"
+	elif direction_x > 0:
+		current_state = "run"
+		$Legs.flip_h = false
+		$Torso.flip_h = false
+		
+	var mouse_dir_raw = get_local_mouse_position().normalized()
+	var mouse_dir = Vector2((mouse_dir_raw.x), -(mouse_dir_raw.y))
+	var deg = rad_to_deg(mouse_dir.angle())
+	deg = fmod(deg + 360, 360)
+	var snapped = int(round(deg / 45.0) * 45)
+	snapped = snapped % 360
+	$Torso.frame = torso_animation_map[snapped]
+	
+	#jump animation
+	if not is_on_floor():
+		current_state = "jump"
+	
+	
+	
+	$AnimationPlayer.current_animation = current_state
+	
+	
 
 #
 #const SPEED = 300.0
