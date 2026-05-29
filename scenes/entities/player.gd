@@ -7,13 +7,13 @@ const SPEED = 300.0
 signal shoot(pos: Vector2, dir: Vector2)
 var torso_animation_map = {
 	0:  0, #"right",
-	45: 1, #"down_right",
-	90: 2, #"down",
-	135: 3, #"down_left",
+	45: 7, #"top_right",
+	90: 6, #"top",
+	135: 5, #"top_left",
 	180: 4, #"left",
-	225: 5, #"up_left",
-	270: 6, #"up",
-	315: 7, #"up_right"
+	225: 3, #"down_left",
+	270: 2, #"down",
+	315: 1, #"down_right"
 }
 
 func get_input():
@@ -44,23 +44,39 @@ func action_jump():
 
 func animation():
 	var current_state = 'idle'
-
-	#run animation
-	if direction_x < 0:
-		$Legs.flip_h = true
-		$Torso.flip_h = true
-		current_state = "run"
-	elif direction_x > 0:
-		current_state = "run"
-		$Legs.flip_h = false
-		$Torso.flip_h = false
+	var looking_direction: String
+	
 		
 	var mouse_dir_raw = get_local_mouse_position().normalized()
 	var mouse_dir = Vector2((mouse_dir_raw.x), -(mouse_dir_raw.y))
 	var deg = rad_to_deg(mouse_dir.angle())
 	deg = fmod(deg + 360, 360)
-	var snapped = int(round(deg / 45.0) * 45)
+	var snapped := int(round(deg / 45.0) * 45)
 	snapped = snapped % 360
+	#print(snapped)
+	if 0 <= snapped and snapped <= 90 or snapped > 270:
+		looking_direction = 'right'
+	elif 90 < snapped and snapped < 270:
+		looking_direction = 'left'
+		
+	#run animationd
+	#left run
+	if direction_x < 0:
+		if looking_direction == 'right':
+			current_state = "run_backward"
+			$Legs.flip_h = false
+		else:
+			$Legs.flip_h = true
+			current_state = "run_forward"
+	#right run
+	elif direction_x > 0:
+		if looking_direction == "left":
+			current_state = "run_backward"
+			$Legs.flip_h = true
+		else:
+			current_state = "run_forward"
+			$Legs.flip_h = false
+			#$Torso.flip_h = false
 	$Torso.frame = torso_animation_map[snapped]
 	
 	#jump animation
