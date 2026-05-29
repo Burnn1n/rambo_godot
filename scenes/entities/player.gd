@@ -24,6 +24,10 @@ func get_input():
 		print("shoot")
 		shoot.emit(position, get_local_mouse_position().normalized())
 		$ReloadTimer.start()
+		var tween = get_tree().create_tween()
+		tween.tween_property($Marker, "scale", Vector2(0.9, 0.9), 0.1)
+		tween.tween_property($Marker, "scale", Vector2(0.7, 0.7), 0.1)
+		tween.tween_property($Marker, "scale", Vector2(0.5, 0.5), 0.1)
 		
 func apply_gravity(delta: float):
 	velocity.y += GRAVITY * delta
@@ -35,12 +39,14 @@ func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
 	move_and_slide()
 	animation()
+	update_marker()
 	
 func action_jump():
 	if is_on_floor():
 		velocity.y = -JUMP_VELOCITY
 	
-	
+func update_marker():
+	$Marker.position = get_local_mouse_position().normalized() * 40
 
 func animation():
 	var current_state = 'idle'
@@ -82,9 +88,6 @@ func animation():
 	#jump animation
 	if not is_on_floor():
 		current_state = "jump"
-	
-	
-	
 	$AnimationPlayer.current_animation = current_state
 	
 	
