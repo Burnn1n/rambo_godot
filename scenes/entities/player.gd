@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 var direction_x: float
-const SPEED = 300.0
-@export var JUMP_VELOCITY = 300
+const SPEED = 120
+@export var JUMP_VELOCITY = 350
 @export var GRAVITY = 1000
 signal shoot(pos: Vector2, dir: Vector2)
 var torso_animation_map = {

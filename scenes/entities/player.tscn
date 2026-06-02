@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://boe3ad5scw115" path="res://scenes/entities/player.gd" id="1_ucweq"]
 [ext_resource type="Texture2D" uid="uid://de5wf7al0hknv" path="res://graphics/characters/player.png" id="2_08t41"]
 [ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="3_1ie0h"]
+[ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="4_42nxq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qees"]
 
@@ -97,13 +98,23 @@ _data = {
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_08t41"]
 load_path = "res://.godot/imported/player.png-189c9b7301f493318a4030a67b9227d7.ctex"
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_1ie0h"]
+polygon = PackedVector2Array(-16, -16, -8, 15, 13, 16, 14, -18)
+
 [node name="Player" type="CharacterBody2D" unique_id=386595562]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_ucweq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=659123903]
 shape = SubResource("CapsuleShape2D_0qees")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1133441044]
+zoom = Vector2(3, 3)
+limit_left = 0
+limit_top = 34
+limit_right = 1951
+limit_bottom = 326
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=1068854780]
 wait_time = 0.3
@@ -130,3 +141,12 @@ vframes = 3
 [node name="Marker" type="Sprite2D" parent="." unique_id=1961532620]
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("3_1ie0h")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1645394715]
+occluder = SubResource("OccluderPolygon2D_1ie0h")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1366669542]
+position = Vector2(1, -3)
+energy = 1.9
+texture = ExtResource("4_42nxq")
+texture_scale = 1.5

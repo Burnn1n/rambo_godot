@@ -1,0 +1,19 @@
+[gd_resource type="VisualShader" format=3 uid="uid://cjvgxthaldoqe"]
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_dqc03"]
+constant = Color(1, 0.1883089, 0.32068402, 1)
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_dqc03"]
+parameter_name = "Progress"
+hint = 1
+default_value_enabled = true
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(800, 120)
+nodes/vertex/2/node = SubResource("VisualShaderNodeColorConstant_dqc03")
+nodes/vertex/2/position = Vector2(440, 120)
+nodes/vertex/4/node = SubResource("VisualShaderNodeFloatParameter_dqc03")
+nodes/vertex/4/position = Vector2(280, 220)
+nodes/vertex/connections = PackedInt32Array(2, 0, 0, 2, 4, 0, 0, 3)
